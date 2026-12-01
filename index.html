@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kunlik vazifalar</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14181f;
+      --card-2: #0e1116;
+      --border: #242b36;
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --accent: #22c55e;
+      --accent-dark: #06130a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .app-title { font-size: 20px; font-weight: 700; }
+    .app-subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .nav-tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .nav-tab.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      background: #102419;
+      color: #86efac;
+      border: 1px solid #1f5135;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-value { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .stat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .task-list, .namoz-list, .qazo-list { display: grid; gap: 8px; }
+    .task-item, .namoz-row, .qazo-row {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .task-item { justify-content: flex-start; cursor: pointer; }
+    .filter-pills, .zikr-selector, .action-buttons, .namoz-checks, .qazo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill, .zikr-chip {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pill.active, .zikr-chip.selected {
+      border-color: var(--accent);
+      background: #102419;
+      color: #86efac;
+    }
+    .zikr-focus-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .arabic-text { font-size: 24px; line-height: 1.8; text-align: right; }
+    .transliteration { font-size: 13px; color: var(--muted); font-style: italic; }
+    .meaning-box { font-size: 13px; line-height: 1.5; }
+    .circle-counter-wrap {
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      padding: 8px 0;
+    }
+    .circle-counter {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 30% 30%, #2dd487, #15803d);
+      color: #051109;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .circle-num { font-size: 28px; }
+    .circle-target, .circle-pct { font-size: 12px; }
+    .btn, .btn-mini {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-dark); }
+    .btn-secondary { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-mini { background: #1e293b; color: var(--text); padding: 6px 10px; }
+    .form-grid { display: grid; gap: 10px; }
+    .field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+    input[type="text"], input[type="number"], input[type="time"], input[type="date"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="app.js"></script>
+</body>
+</html>
